@@ -84,10 +84,14 @@ LaunchModelGuardCommand ──► opens ModelGuardWindow (modeless WPF) and runs
 **Requirements:** Windows, Revit 2025, .NET 8 SDK (only for building from source).
 
 ### Option A: from the release zip
-1. Close Revit.
-2. Unzip `ModelGuard-Revit2025.zip` into `%APPDATA%\Autodesk\Revit\Addins\2025\`.
-   You should end up with `ModelGuard.addin` and a `ModelGuard\` folder containing `ModelGuard.dll`.
-3. Start Revit and choose **Always Load** when asked about the add-in.
+1. Download `ModelGuard-Revit2025.zip` from the [latest release](../../releases/latest).
+2. Right-click the zip → **Properties** → tick **Unblock** → **OK** (Windows blocks DLLs downloaded from the internet).
+3. Close Revit.
+4. Unzip it into `%APPDATA%\Autodesk\Revit\Addins\2025\` (paste that path into the File Explorer address bar).
+   You should end up with `ModelGuard.addin` + a `ModelGuard\` folder (1.0) and `ModelGuard2.addin` + a `ModelGuard2\` folder (2.0).
+5. Start Revit and choose **Always Load** (or **Load Once**) when asked about each add-in. Both appear on the ModelGuard ribbon tab.
+
+ModelGuard only reads the model until you approve a change, and every approved batch is one undo step (Ctrl+Z). Still, try it on a copy of a model first. To uninstall, delete the two `.addin` files and the two folders.
 
 ### Option B: build from source
 ```powershell
@@ -153,7 +157,7 @@ Every rule can be switched off with `"Enabled": false`.
 
 ## Test model setup
 
-The test-data add-in (`ModelGuard.TestSetup`) has been removed from the repository. To recreate the planted test data, restore it from git history with `git checkout f7ab705 -- src/ModelGuard.TestSetup`, build it with `dotnet build src/ModelGuard.TestSetup -c Release`, and, with Revit closed, copy from `src/ModelGuard.TestSetup/bin/Release/net8.0-windows` the file `ModelGuard.TestSetup.addin` to `%APPDATA%\Autodesk\Revit\Addins\2025\` and `ModelGuard.TestSetup.dll` to `%APPDATA%\Autodesk\Revit\Addins\2025\ModelGuard.TestSetup\`. `scripts/deploy.ps1` no longer deploys it, and removes an old copy. The verification results above were measured with that planted data: 4 walls and 4 doors with known fire-rating, TFM and MMI problems, plus a phase set (expected results in `docs/SCAN-SCOPE.md`).
+The test-data add-in (`ModelGuard.TestSetup`) used during development is not part of this public repository. `scripts/deploy.ps1` removes an old copy if one is installed. The verification results above were measured with that planted data: 4 walls and 4 doors with known fire-rating, TFM and MMI problems, plus a phase set (expected results in `docs/SCAN-SCOPE.md`).
 
 ---
 
@@ -174,3 +178,11 @@ BIM Guard/
 ├── docs/DEMO.md                     interview demo script
 └── docs/INTERVIEW.md                presentation outline and talking points
 ```
+
+---
+
+## Feedback and licence
+
+Found a problem or have an idea? Open an [issue](../../issues): say what you did, what you expected and what happened, and include the Revit version.
+
+ModelGuard is released under the [MIT licence](LICENSE).
