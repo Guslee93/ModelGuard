@@ -1,0 +1,7 @@
+# EXAMPLE ONLY. Property names, values and formats here are placeholders, not project requirements.
+# Fill in the real rows from the BIM-egenskapsmatrise (BEP appendix 04) and the acoustic consultant (RIAKU).
+# Columns: see docs/REQUIREMENTS.md. Semicolon, comma or tab separated; lines starting with # are ignored.
+Rule;Category;Property;Required;AllowedValues;Pattern;Condition;TypeNameContains;Source
+Acoustic rating;OST_Walls;Lydkrav;yes;;R'w \d{2} dB;HasValue:Lydkrav_påkrevd;;Example row
+Acoustic rating;OST_Doors;Lydkrav;yes;;R'w \d{2} dB;HostHasValue:Lydkrav;;Example row
+Fire rating;OST_Walls;Brannmotstand;no;EI 30|EI 60|EI 90|REI 60|REI 90;;;;Example row

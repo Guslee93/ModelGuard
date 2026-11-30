@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>ModelGuard 2.0</Name>
+    <Assembly>ModelGuard2\ModelGuard2.dll</Assembly>
+    <AddInId>E4512ADF-E0A9-4373-8341-2AEC0F433D2F</AddInId>
+    <FullClassName>ModelGuard2.App</FullClassName>
+    <VendorId>MGRD</VendorId>
+    <VendorDescription>ModelGuard - BIM model quality control</VendorDescription>
+  </AddIn>
+</RevitAddIns>

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelGuard · Preview</title>
+<style>
+/* The style is copied from Web/dashboard.html on purpose: one file, no build step, no external file.
+   ModelGuard makes no network calls (SAFE-06), so nothing here may point at a server. */
+html,body{margin:0;height:100%;background:#F4F4F5}
+body{font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,sans-serif;color:#0F1115;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.pv{padding:clamp(12px,2.4vw,24px);max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-height:100%;box-sizing:border-box}
+.pv *{box-sizing:border-box}
+:root{--color-fg:#0F1115;--color-fg-muted:#6B7280;--color-bg:#F4F4F5;--color-panel:#FFFFFF;--color-border-line:#E7E7EA;--color-ok:#15803D;--color-warn:#B45309;--color-bad:#DC2626;
+--mg-link:#2F6FEB;--mg-line:var(--color-border-line);--mg-soft:color-mix(in srgb,var(--color-fg) 4.5%,transparent);--mg-track:color-mix(in srgb,var(--color-fg) 9%,transparent);--mg-tick:color-mix(in srgb,var(--color-fg) 24%,transparent);--mg-unver:#9CA3AF;--mg-warn:#F59E0B}
+.pv-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px}
+.pv-title{margin:0;font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.pv-meta{margin:3px 0 0;font-size:13px;color:var(--color-fg-muted)}
+.pv-card{background:var(--color-panel);border:1px solid var(--mg-line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 10px 28px -18px rgba(0,0,0,.18);min-width:0}
+.pv-card-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--mg-line)}
+.pv-card-h h2{margin:0;font-size:15.5px;font-weight:500}
+.pv-note{margin:3px 0 0;font-size:12.5px;color:var(--color-fg-muted)}
+.pv-muted{color:var(--color-fg-muted)}
+.pv-sub{font-size:12px;color:var(--color-fg-muted)}
+.pv-strong{font-weight:500}
+.pv-empty-val{font-style:italic;color:var(--mg-unver)}
+/* set all */
+.pv-setall{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.pv-setall[hidden]{display:none}
+.pv-setall-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pv-setall-row .pv-input{flex:1 1 260px;width:auto}
+.pv-label{font-size:12px;color:var(--color-fg-muted);font-weight:500}
+/* table */
+.pv-table-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.pv-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.pv-table th{text-align:left;font-weight:500;font-size:12.5px;color:var(--color-fg-muted);padding:9px 12px;background:var(--mg-soft);white-space:nowrap}
+.pv-table th:first-child{border-radius:9px 0 0 9px}.pv-table th:last-child{border-radius:0 9px 9px 0}
+.pv-table td{padding:10px 12px;border-bottom:1px solid var(--mg-line);vertical-align:middle}
+.pv-table tbody tr:last-child td{border-bottom:0}
+.pv-table tbody tr:hover td{background:var(--mg-soft)}
+.pv-table th.pv-th-tick,.pv-table td.pv-tick{width:1%;white-space:nowrap}
+.pv-table input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--color-fg);cursor:pointer}
+.pv-table input[type=checkbox]:disabled{cursor:default;opacity:.45}
+.pv-cell-input{width:100%;min-width:150px}
+/* skipped */
+.pv-skipped{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pv-skipped li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:13px;color:var(--color-fg-muted)}
+.pv-skipped li .pv-strong{color:var(--color-fg-muted);font-weight:500}
+/* buttons and fields */
+.pv-btn{border:1px solid var(--mg-line);background:var(--color-panel);font:inherit;font-size:13px;color:var(--color-fg);padding:6px 12px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pv-btn:hover:not(:disabled){background:var(--mg-soft)}
+.pv-btn:disabled{opacity:.45;cursor:default}
+.pv-btn-primary{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg)}
+.pv-btn-primary:hover:not(:disabled){background:color-mix(in srgb,var(--color-fg) 85%,var(--color-bg))}
+.pv-btn:focus-visible,.pv-input:focus-visible,.pv-table input[type=checkbox]:focus-visible{outline:2px solid var(--mg-link);outline-offset:2px}
+.pv-input{border:1px solid var(--mg-line);border-radius:9px;padding:7px 10px;font:inherit;font-size:13px;background:var(--color-panel);color:var(--color-fg);width:100%}
+.pv-input:focus{outline:2px solid color-mix(in srgb,var(--mg-link) 45%,transparent);outline-offset:1px;border-color:var(--mg-link)}
+.pv-more{margin-top:12px}
+/* warning above the footer */
+.pv-warn{margin:0;padding:10px 12px;border:1px solid var(--color-warn);border-radius:8px;background:color-mix(in srgb,var(--mg-warn) 12%,var(--color-panel));font-size:13px}
+.pv-warn[hidden]{display:none}
+/* footer */
+.pv-foot{display:flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid var(--mg-line);border-radius:14px;background:var(--color-panel)}
+.pv-foot-note{margin-right:auto;font-size:13px;color:var(--color-fg-muted)}
+.pv-foot .pv-btn{padding:8px 16px}
+.pv-hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="pv" id="pv">
+  <header class="pv-head">
+    <div>
+      <h1 class="pv-title" id="pv-title">Preview</h1>
+      <p class="pv-meta" id="pv-meta"></p>
+    </div>
+  </header>
+
+  <div class="pv-card">
+    <div class="pv-setall" id="pv-setall" hidden>
+      <label class="pv-label" for="pv-setall-value">Set every Suggested row to</label>
+      <div class="pv-setall-row">
+        <input class="pv-input" id="pv-setall-value" type="text" placeholder="Value for all Suggested rows" autocomplete="off">
+        <button class="pv-btn" id="pv-setall-btn" type="button">Set all</button>
+      </div>
+      <p class="pv-note">Suggested rows are yours to fill in. A row with an empty value cannot be applied.</p>
+    </div>
+
+    <div class="pv-table-wrap">
+      <table class="pv-table">
+        <thead><tr>
+          <th class="pv-th-tick"><input type="checkbox" id="pv-tick-all" aria-label="Tick or untick every row that can be ticked"></th>
+          <th>Element</th>
+          <th>Scope</th>
+          <th>Old value</th>
+          <th>New value</th>
+          <th>Why</th>
+        </tr></thead>
+        <tbody id="pv-rows"></tbody>
+      </table>
+    </div>
+    <button class="pv-btn pv-more pv-hidden" id="pv-more" type="button">Show 500 more</button>
+  </div>
+
+  <div class="pv-card" id="pv-skipped-wrap" hidden>
+    <div class="pv-card-h"><h2>Skipped</h2></div>
+    <ul class="pv-skipped" id="pv-skipped"></ul>
+  </div>
+
+  <p class="pv-warn" id="pv-warn" role="alert" hidden></p>
+
+  <footer class="pv-foot">
+    <span class="pv-foot-note" id="pv-undo">One Ctrl+Z undoes all 0</span>
+    <button class="pv-btn" id="pv-cancel" type="button">Cancel</button>
+    <button class="pv-btn pv-btn-primary" id="pv-apply" type="button" disabled>Apply 0</button>
+  </footer>
+</div>
+
+<script>
+/* The preview page. It only draws what C# sends and asks C# to apply: it never touches Revit itself.
+   Every value that came from the message is written with textContent or an input's value, so a parameter
+   value that looks like HTML (for example <img src=x onerror=...>) is shown as plain text. */
+(function () {
+  'use strict';
+
+  const host = window.chrome && window.chrome.webview;
+  const send = (msg) => { if (host) host.postMessage(msg); else console.log('[ModelGuard] would send', msg); };
+  const $ = (id) => document.getElementById(id);
+
+  const PAGE_SIZE = 500;   // PERF-03: how many more rows each press of "Show 500 more" adds.
+  const PAGE_OVER = 1000;  // Above this many rows the table is filled step by step so the page stays quick.
+
+  let model = null;  // the whole message, kept as plain data so rows that are not on screen keep their state.
+  let shown = 0;     // how many rows are in the table right now.
+  let busy = false;  // true while C# has the apply request and has not answered yet.
+
+  /* ---------- small helpers ---------- */
+
+  const asText = (v) => (typeof v === 'string') ? v : (v === null || v === undefined ? '' : String(v));
+  const tickedRows = () => model.rows.filter((r) => r.ticked);
+
+  /* ---------- the data model ---------- */
+
+  function buildModel(msg) {
+    const rows = Array.isArray(msg.rows) ? msg.rows : [];
+    const skipped = Array.isArray(msg.skipped) ? msg.skipped : [];
+    model = {
+      plan: msg.plan,                       // sent back untouched, exactly as it arrived.
+      check: asText(msg.check),
+      name: asText(msg.name),
+      rows: rows.map((r, i) => {
+        const level = asText(r.level);
+        const value = asText(r.new);
+        return {
+          id: (typeof r.row === 'number' && isFinite(r.row)) ? r.row : i,
+          element: r.element,
+          name: asText(r.name),
+          category: asText(r.category),
+          scope: asText(r.scope),
+          parameter: asText(r.parameter),
+          old: asText(r.old),
+          new: value,
+          level: level,
+          reason: asText(r.reason),
+          suggested: level.toLowerCase() === 'suggested',
+          value: value,
+          ticked: r.ticked === true && value !== '',  // a row with no value can never be ticked.
+          tick: null,   // the tick box, once the row is on screen.
+          field: null   // the text field on a Suggested row, once the row is on screen.
+        };
+      }),
+      skipped: skipped.map((s) => ({
+        element: s.element,
+        name: asText(s.name),
+        reason: asText(s.reason)
+      }))
+    };
+  }
+
+  /* ---------- drawing ---------- */
+
+  function cell(text, className) {
+    const td = document.createElement('td');
+    td.textContent = text;                 // never innerHTML: a value may look like HTML.
+    if (className) td.className = className;
+    return td;
+  }
+
+  function elementCell(r) {
+    const td = document.createElement('td');
+    const name = document.createElement('div');
+    name.className = 'pv-strong';
+    name.textContent = r.name;
+    const sub = document.createElement('div');
+    sub.className = 'pv-sub';
+    // The element ID is in muted text, with the parameter name so the user knows what is being changed.
+    sub.textContent = (r.element === null || r.element === undefined ? '' : String(r.element)) + (r.parameter ? ' · ' + r.parameter : '');
+    td.appendChild(name);
+    td.appendChild(sub);
+    return td;
+  }
+
+  function tickCell(r) {
+    const td = document.createElement('td');
+    td.className = 'pv-tick';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = r.ticked;
+    box.disabled = r.value === '';
+    box.setAttribute('aria-label', 'Apply this change to ' + r.name);
+    box.addEventListener('change', () => { r.ticked = box.checked; refresh(); });
+    r.tick = box;
+    td.appendChild(box);
+    return td;
+  }
+
+  function newValueCell(r) {
+    const td = document.createElement('td');
+    if (r.suggested) {
+      // A Suggested row is the user's to fill in: an editable field instead of a fixed value.
+      const field = document.createElement('input');
+      field.type = 'text';
+      field.className = 'pv-input pv-cell-input';
+      field.value = r.value;
+      field.setAttribute('aria-label', 'New value for ' + r.name);
+      field.addEventListener('input', () => {
+        r.value = field.value;
+        const hasValue = r.value !== '';
+        r.ticked = hasValue;                       // typing a value ticks the row, clearing it unticks it.
+        if (r.tick) { r.tick.checked = hasValue; r.tick.disabled = !hasValue; }
+        refresh();
+      });
+      r.field = field;
+      td.appendChild(field);
+    } else {
+      td.textContent = r.new;
+      if (r.new === '') td.className = 'pv-empty-val';
+    }
+    return td;
+  }
+
+  function buildRow(r) {
+    const tr = document.createElement('tr');
+    tr.appendChild(tickCell(r));
+    tr.appendChild(elementCell(r));
+    tr.appendChild(cell(r.scope));
+    tr.appendChild(cell(r.old, r.old === '' ? 'pv-empty-val' : ''));
+    tr.appendChild(newValueCell(r));
+    tr.appendChild(cell(r.reason));
+    return tr;
+  }
+
+  function renderRows() {
+    const body = $('pv-rows');
+    body.replaceChildren();
+    const limit = Math.min(model.rows.length, shown);
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < limit; i++) fragment.appendChild(buildRow(model.rows[i]));
+    body.appendChild(fragment);
+    $('pv-more').classList.toggle('pv-hidden', model.rows.length <= limit);
+  }
+
+  function renderSkipped() {
+    const list = $('pv-skipped');
+    list.replaceChildren();
+    model.skipped.forEach((s) => {
+      const li = document.createElement('li');
+      const name = document.createElement('span');
+      name.className = 'pv-strong';
+      name.textContent = s.name;
+      const id = document.createElement('span');
+      id.className = 'pv-sub';
+      id.textContent = s.element === null || s.element === undefined ? '' : String(s.element);
+      const reason = document.createElement('span');
+      reason.textContent = s.reason;
+      li.appendChild(name);
+      li.appendChild(id);
+      li.appendChild(reason);
+      list.appendChild(li);
+    });
+    $('pv-skipped-wrap').hidden = model.skipped.length === 0;
+  }
+
+  function renderHeader() {
+    const title = 'Preview · ' + model.check + ' ' + model.name;
+    $('pv-title').textContent = title;
+    document.title = title;
+    $('pv-meta').textContent = model.rows.length + ' changes proposed · ' + model.skipped.length + ' skipped';
+    $('pv-setall').hidden = !model.rows.some((r) => r.suggested);
+  }
+
+  function render() {
+    renderHeader();
+    renderRows();
+    renderSkipped();
+    refresh();
+  }
+
+  /* ---------- the counts ---------- */
+
+  function refresh() {
+    const n = tickedRows().length;
+    const apply = $('pv-apply');
+    apply.textContent = busy ? 'Applying…' : 'Apply ' + n;
+    apply.disabled = busy || n === 0;
+    $('pv-cancel').disabled = busy;
+    $('pv-undo').textContent = 'One Ctrl+Z undoes all ' + n;
+
+    // The header box follows the rows: ticked when every tickable row is ticked, half-ticked when some are.
+    const all = $('pv-tick-all');
+    const tickable = model.rows.filter((r) => r.value !== '');
+    const ticked = tickedRows().length;
+    all.checked = tickable.length > 0 && ticked === tickable.length;
+    all.indeterminate = ticked > 0 && ticked < tickable.length;
+    all.disabled = busy;
+
+    $('pv-setall-value').disabled = busy;
+    $('pv-setall-btn').disabled = busy;
+    model.rows.forEach((r) => {
+      if (r.tick) r.tick.disabled = busy || r.value === '';
+      if (r.field) r.field.disabled = busy;
+    });
+  }
+
+  function setBusy(on) {
+    busy = on;
+    refresh();
+  }
+
+  /* ---------- what the page sends to C# ---------- */
+
+  function sendApply() {
+    if (busy || !model) return;
+    const rows = tickedRows();
+    if (rows.length === 0) return;
+    // Only the ticked rows, each with the value it has right now.
+    const payload = rows.map((r) => ({ row: r.id, value: r.value }));
+    setBusy(true);
+    send({ cmd: 'apply', plan: model.plan, rows: payload });
+  }
+
+  function sendCancel() {
+    if (busy || !model) return;
+    send({ cmd: 'cancel', plan: model.plan });
+  }
+
+  /* ---------- messages from C# ---------- */
+
+  function showRefused(problem) {
+    const warning = $('pv-warn');
+    warning.textContent = asText(problem);
+    warning.hidden = false;
+    setBusy(false);
+  }
+
+  function receive(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'preview') {
+      buildModel(msg);
+      $('pv-warn').hidden = true;
+      shown = model.rows.length > PAGE_OVER ? PAGE_SIZE : model.rows.length;
+      render();
+    } else if (msg.type === 'refused') {
+      showRefused(msg.problem);
+    }
+  }
+
+  /* ---------- the sample, shown when the page runs outside Revit ---------- */
+
+  function sampleMessage() {
+    const rows = [];
+    const pad = (n) => String(n).padStart(3, '0');
+    for (let i = 0; i < 45; i++) {
+      const n = i + 1;
+      rows.push({
+        row: i,
+        element: 352114 + i * 3,
+        name: 'Door ' + (101 + i),
+        category: 'Doors',
+        scope: 'Instance',
+        parameter: 'TFM',
+        old: '=360,' + pad(n) + ' -DR' + pad(n),
+        new: '=360.' + pad(n) + '-DR' + pad(n),
+        level: 'Auto',
+        reason: "Separator ',' found; the project pattern uses '.'.",
+        ticked: true
+      });
+    }
+    // One value that looks like HTML: it must be shown as text, never run.
+    rows[7].old = '<img src=x onerror=alert(1)>';
+    rows.push({
+      row: 45, element: 352400, name: 'Door 146', category: 'Doors', scope: 'Instance',
+      parameter: 'MMI', old: '', new: '', level: 'Suggested', reason: 'MMI missing.', ticked: false
+    });
+    rows.push({
+      row: 46, element: 352401, name: 'Door 147', category: 'Doors', scope: 'Type · affects 12 elements',
+      parameter: 'MMI', old: '', new: '', level: 'Suggested', reason: 'MMI missing.', ticked: false
+    });
+    return {
+      type: 'preview',
+      plan: '9f2c4a71be05d386a1c9d4e7f2b6083a',
+      check: 'CL-02',
+      name: 'TFM format',
+      rows: rows,
+      skipped: [
+        { element: 352300, name: 'Door 120', reason: 'This element is in a group placed 4 times.' },
+        { element: 352311, name: 'Window 204', reason: 'The value is shared with 6 other elements of the same type.' },
+        { element: 352322, name: 'Door 131', reason: 'The parameter is locked by an in-place edit.' }
+      ]
+    };
+  }
+
+  /* ---------- wiring ---------- */
+
+  $('pv-apply').addEventListener('click', sendApply);
+  $('pv-cancel').addEventListener('click', sendCancel);
+
+  $('pv-tick-all').addEventListener('change', (e) => {
+    const want = e.target.checked;
+    model.rows.forEach((r) => {
+      if (r.value === '') return;  // rows with no value stay unticked and disabled.
+      r.ticked = want;
+      if (r.tick) r.tick.checked = want;
+    });
+    refresh();
+  });
+
+  $('pv-setall-btn').addEventListener('click', () => {
+    const value = $('pv-setall-value').value;
+    model.rows.forEach((r) => {
+      if (!r.suggested) return;
+      r.value = value;
+      if (r.field) r.field.value = value;
+      const hasValue = r.value !== '';
+      r.ticked = hasValue;
+      if (r.tick) { r.tick.checked = hasValue; r.tick.disabled = !hasValue; }
+    });
+    refresh();
+  });
+
+  $('pv-more').addEventListener('click', () => {
+    shown = Math.min(shown + PAGE_SIZE, model.rows.length);
+    renderRows();
+    refresh();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); sendCancel(); }
+  });
+
+  // A tester can feed a message from the browser console: window.mgReceive({type:'preview', ...}).
+  window.mgReceive = receive;
+
+  if (host) {
+    host.addEventListener('message', (e) => receive(e.data));
+  } else {
+    buildModel(sampleMessage());
+    shown = model.rows.length > PAGE_OVER ? PAGE_SIZE : model.rows.length;
+    render();
+  }
+
+  send({ cmd: 'ready' });
+})();
+</script>
+</body>
+</html>

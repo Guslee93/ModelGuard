@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unit tests for the parts of ModelGuard that do not touch the Revit API.
+    Revit's assemblies only load inside Revit, so instead of referencing ModelGuard.csproj
+    the Revit-free source files are compiled in directly. Keep this list Revit-free.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\ModelGuard\Models\CheckCatalogue.cs" Link="Linked\CheckCatalogue.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\HealthScore.cs" Link="Linked\HealthScore.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\CheckTallies.cs" Link="Linked\CheckTallies.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\CheckIds.cs" Link="Linked\CheckIds.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\FireClass.cs" Link="Linked\FireClass.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\MmiLevel.cs" Link="Linked\MmiLevel.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\RoomCheck.cs" Link="Linked\RoomCheck.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\RequirementTable.cs" Link="Linked\RequirementTable.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\RequirementCheck.cs" Link="Linked\RequirementCheck.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\DeliveryChecks.cs" Link="Linked\DeliveryChecks.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\SelfCheckReport.cs" Link="Linked\SelfCheckReport.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\DashboardData.cs" Link="Linked\DashboardData.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\ScanHistory.cs" Link="Linked\ScanHistory.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\PageRequest.cs" Link="Linked\PageRequest.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\ApprovalGate.cs" Link="Linked\ApprovalGate.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\PreviewMessages.cs" Link="Linked\PreviewMessages.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\BatchMessage.cs" Link="Linked\BatchMessage.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\SettingsGuard.cs" Link="Linked\SettingsGuard.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\IsolationPlan.cs" Link="Linked\IsolationPlan.cs" />
+    <Compile Include="..\..\src\ModelGuard2\Dashboard\SelfTestReport.cs" Link="Linked\SelfTestReport.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\ValidationSettings.cs" Link="Linked\ValidationSettings.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\ScopeDecision.cs" Link="Linked\ScopeDecision.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\FixDecision.cs" Link="Linked\FixDecision.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\ParameterCheckText.cs" Link="Linked\ParameterCheckText.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\ModelIssue.cs" Link="Linked\ModelIssue.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\CodeList.cs" Link="Linked\CodeList.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\WarningKinds.cs" Link="Linked\WarningKinds.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\TfmCode.cs" Link="Linked\TfmCode.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\TfmDiagnosis.cs" Link="Linked\TfmDiagnosis.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\Fixes.cs" Link="Linked\Fixes.cs" />
+    <Compile Include="..\..\src\ModelGuard\Models\ScanDelta.cs" Link="Linked\ScanDelta.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\IssueFilter.cs" Link="Linked\IssueFilter.cs" />
+    <Compile Include="..\..\src\ModelGuard\Services\IssueCsvExporter.cs" Link="Linked\IssueCsvExporter.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,190 @@
+<Window x:Class="ModelGuard.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ModelGuard settings" Width="900" Height="820" MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterOwner" FontFamily="Segoe UI" FontSize="13"
+        Background="#F7F8FA">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="MinWidth" Value="110"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="Margin" Value="0,2,0,6"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,3,14,3"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#6B7280"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- target file -->
+            <RowDefinition Height="*"/>    <!-- form + check -->
+            <RowDefinition Height="Auto"/> <!-- problems -->
+            <RowDefinition Height="Auto"/> <!-- buttons -->
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="12" Margin="0,0,0,10" Background="White" BorderBrush="#E5E7EB" BorderThickness="1" CornerRadius="4">
+            <StackPanel>
+                <TextBlock Text="Save to" FontWeight="SemiBold" Foreground="#1F2937"/>
+                <RadioButton x:Name="ProjectTarget" GroupName="Target" Margin="0,6,0,0" Checked="Target_Checked"/>
+                <RadioButton x:Name="GlobalTarget" GroupName="Target" Margin="0,4,0,0" Checked="Target_Checked"/>
+                <TextBlock x:Name="TargetHint" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <GroupBox Header="Scan scope (all rules)">
+                    <StackPanel>
+                        <TextBlock Text="Phase" />
+                        <TextBox x:Name="PhaseBox"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="Phase name to check against. Leave empty for the last phase in the project."/>
+                        <WrapPanel>
+                            <CheckBox x:Name="IncludeExistingBox" Content="Existing elements"/>
+                            <CheckBox x:Name="IncludeDemolishedBox" Content="Demolished in this phase"/>
+                            <CheckBox x:Name="IncludeTemporaryBox" Content="Temporary"/>
+                        </WrapPanel>
+                        <TextBlock Text="Design options" Margin="0,6,0,0"/>
+                        <ComboBox x:Name="DesignOptionsBox" Width="320" HorizontalAlignment="Left" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox>
+                    <GroupBox.Header>
+                        <CheckBox x:Name="FireEnabledBox" Content="Door fire rating" FontWeight="SemiBold" Margin="0"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <TextBlock Text="Door parameter"/>
+                        <TextBox x:Name="FireParameterBox"/>
+                        <TextBlock Text="Which doors need a rating"/>
+                        <ComboBox x:Name="FireScopeBox" Width="320" HorizontalAlignment="Left" Margin="0,2,0,6"/>
+                        <TextBlock Text="Wall parameter (for doors in fire-rated walls)"/>
+                        <TextBox x:Name="FireWallParameterBox"/>
+                        <TextBlock Text="Type name keywords (for 'type name contains'), comma-separated"/>
+                        <TextBox x:Name="FireKeywordsBox"/>
+                        <TextBlock Text="Values that mean not rated, comma-separated"/>
+                        <TextBox x:Name="FireNotRatedBox"/>
+                        <TextBlock Text="Door families to skip (part of the family name), comma-separated"/>
+                        <TextBox x:Name="FireExcludeBox"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="For example 'Opening' for cased openings. Usually left empty: an opening in a fire wall normally still needs a rated closure."/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox>
+                    <GroupBox.Header>
+                        <CheckBox x:Name="TfmEnabledBox" Content="TFM classification" FontWeight="SemiBold" Margin="0"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <TextBlock Text="Parameter"/>
+                        <TextBox x:Name="TfmParameterBox"/>
+                        <TextBlock Text="Categories"/>
+                        <WrapPanel x:Name="TfmCategories"/>
+                        <TextBlock Text="Approved codes file (optional)" Margin="0,6,0,0"/>
+                        <TextBox x:Name="TfmCodesFileBox"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="One code per line (first column of a CSV). A relative path starts from the model's folder. Empty = only check that TFM is filled in."/>
+                        <TextBlock Text="Code match"/>
+                        <ComboBox x:Name="TfmCodeMatchBox" Width="420" HorizontalAlignment="Left" Margin="0,2,0,0"/>
+                        <CheckBox x:Name="TfmStructureBox" Margin="0,10,0,0"
+                                  Content="Check the TFM structure (++03=2420.008%AVD.008) and explain what is wrong"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Suggestions are only built from values already in the model, and are never written without Fix Selected."/>
+                        <TextBlock Text="Part parameters TFM is put together from (optional): location, system, component type" Margin="0,6,0,0"/>
+                        <TextBox x:Name="TfmLocationPartBox" ToolTip="e.g. Plasserings-ID"/>
+                        <TextBox x:Name="TfmSystemPartBox" ToolTip="e.g. Systemforekomst-ID" Margin="0,2,0,0"/>
+                        <TextBox x:Name="TfmComponentPartBox" ToolTip="e.g. Komponenttype-ID" Margin="0,2,0,0"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="Leave all three empty to check TFM on its own."/>
+                        <TextBlock Text="Location digits (e.g. 2, 6)"/>
+                        <TextBox x:Name="TfmLocationDigitsBox"/>
+                        <TextBlock Text="Allowed locations (optional, e.g. 01, 02, 03)"/>
+                        <TextBox x:Name="TfmAllowedLocationsBox"/>
+                        <CheckBox x:Name="TfmSystemNumberBox" Margin="0,10,0,0"
+                                  Content="Warn when a 2xxx system number isn't .001 (PA 0805 2.2.1.2)"/>
+                        <TextBlock Text="Approved system numbers (optional, e.g. 2330.002, 2340.002)"/>
+                        <TextBox x:Name="TfmApprovedNumbersBox"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Numbers the project has decided on in writing. Identical building parts otherwise share .001."/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox>
+                    <GroupBox.Header>
+                        <CheckBox x:Name="MmiEnabledBox" Content="MMI level" FontWeight="SemiBold" Margin="0"/>
+                    </GroupBox.Header>
+                    <StackPanel>
+                        <TextBlock Text="Parameter"/>
+                        <TextBox x:Name="MmiParameterBox"/>
+                        <TextBlock Text="Allowed values, comma-separated (empty = any value is accepted)"/>
+                        <TextBox x:Name="MmiAllowedBox"/>
+                        <TextBlock Text="Delivery target (optional)"/>
+                        <TextBox x:Name="MmiTargetBox" Width="120" HorizontalAlignment="Left"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Lowest level the next delivery needs, e.g. 400 for working drawings or 500 for FDV handover (BEP 12). Elements below it are reported. Empty = no target."/>
+                        <TextBlock Text="Categories"/>
+                        <WrapPanel x:Name="MmiCategories"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Model checks from the BIM execution plan">
+                    <StackPanel>
+                        <CheckBox x:Name="WarningsEnabledBox" Content="Revit warnings: duplicate elements, overlaps, room boundaries, joins (BEP 14.3)"/>
+                        <CheckBox x:Name="WarningsOtherBox" Content="Also list other Revit warnings, one row each" Margin="20,0,14,3"/>
+                        <CheckBox x:Name="RoomsEnabledBox" Content="Rooms: placed, enclosed, numbered, named, no duplicate numbers (BEP 14)"/>
+                        <CheckBox x:Name="RequirementsEnabledBox" Content="Property requirements from the project's table (BEP 14.6)" Margin="0,8,14,3"/>
+                        <TextBlock Text="Requirements file (CSV)"/>
+                        <TextBox x:Name="RequirementsFileBox"/>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Rows from the BIM-egenskapsmatrise: category, exact property name, allowed values or format, condition (e.g. doors in walls with an acoustic requirement). A relative path starts from the model's folder. See docs/REQUIREMENTS.md."/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0"
+                                   Text="The Before delivery check (file name, coordinates, sheet numbers) reads the Delivery section of the settings file. See docs/SETTINGS.md."/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Check against the open model">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="Looks up each parameter above on up to 200 elements per category that a scan would check (using the scope above) in the model these settings were opened for. Uses the values in this form, saved or not. Nothing is changed."/>
+                        <Button x:Name="CheckButton" Content="Check parameters" Click="Check_Click" HorizontalAlignment="Left" Margin="0,4,0,6"/>
+                        <DataGrid x:Name="CheckGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  CanUserAddRows="False" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#E5E7EB"
+                                  MaxHeight="260" Visibility="Collapsed">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="" Binding="{Binding Mark}" Width="28"/>
+                                <DataGridTextColumn Header="Rule" Binding="{Binding Rule}" Width="150"/>
+                                <DataGridTextColumn Header="Parameter" Binding="{Binding Parameter}" Width="110"/>
+                                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="110"/>
+                                <DataGridTextColumn Header="Result" Binding="{Binding Result}" Width="*">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock x:Name="ProblemsText" Grid.Row="2" Margin="0,8,0,0" Foreground="#B91C1C" TextWrapping="Wrap" Visibility="Collapsed"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Save and rescan" Click="Save_Click" FontWeight="SemiBold" IsDefault="True"/>
+            <Button Content="Cancel" Click="Cancel_Click" IsCancel="True" Margin="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

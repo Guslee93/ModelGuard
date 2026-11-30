@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+dist/
+
+# Project documents and standards (licensed / project-confidential): keep local, never commit
+*.pdf
+SCR-*.png
+.claude/
+
+# Codex work orders (claudex-loop) and local scan baselines with project data
+.claudex/
+docs/baseline/

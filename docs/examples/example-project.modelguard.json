@@ -1,0 +1,75 @@
+// Example Project project settings, from the BIM execution plan.
+// Copy next to the model as "<model name>.modelguard.json". Only what differs from the global settings is needed.
+{
+  "SchemaVersion": 1,
+  "Tfm": {
+    "CheckStructure": true,
+    "LocationParameter": "Plasserings-ID",
+    "SystemParameter": "Systemforekomst-ID",
+    "ComponentTypeParameter": "Komponenttype-ID",
+    "LocationDigits": [
+      2
+    ],
+    // BEP 14.1: Bygg-ID 01–09, one two-digit number per building in the project.
+    "AllowedLocations": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    "CheckSystemNumber": true,
+    "ApprovedSystemNumbers": []
+  },
+  "Mmi": {
+    // BEP 12: MMI 400 for working drawings. Change to "500" for the FDV handover.
+    "TargetLevel": "400"
+  },
+  // BEP 14.3: no duplicated geometry, elements joined correctly.
+  "Warnings": {
+    "Enabled": true
+  },
+  // BEP 14: room and area information must be usable.
+  "Rooms": {
+    "Enabled": true
+  },
+  // BEP 14.6: properties from the BIM-egenskapsmatrise (appendix 04). Switch on once the table is filled in
+  // from the matrix; see docs/REQUIREMENTS.md and docs/examples/requirements-example.csv.
+  "Requirements": {
+    "Enabled": false,
+    "File": "example-project-requirements.csv"
+  },
+  "Delivery": {
+    // BEP 14.1: Bygg-ID_Fagkode_Byggnavn, e.g. 02_A_VGS. Confirm with the BIM coordinator whether this applies to the .rvt or only the IFC.
+    "FileNamePattern": "\\d{2}_[A-Z]_.+",
+    "BuildingIds": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09"
+    ],
+    // BEP 14.2 / DAK manual (appendix 02): fill in once the sheet numbering rule is confirmed.
+    "SheetNumberPattern": "",
+    // BEP 4: NTM zone 10 / NN2000 coordinates of the local zero. The table in the BEP PDF is garbled; fill in
+    // once the BIM coordinator confirms north, east and elevation in metres.
+    "BasePointNorthM": null,
+    "BasePointEastM": null,
+    "BasePointElevationM": null,
+    "ToleranceM": 0.01
+  },
+  // ModelGuard 2.0 health score (docs/SETTINGS.md, "Ruleset"). Only what differs from the catalogue defaults is listed;
+  // add "Checks": { "<ID>": { "Enabled": false } } or { "Severity": "Info" } once the project decides on any.
+  "Ruleset": {
+    "Name": "Example Project",
+    "ScoreThreshold": 90
+  }
+}

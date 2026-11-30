@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Framework, Revit references and warnings come from ../Directory.Build.props. -->
+  <PropertyGroup>
+    <RootNamespace>ModelGuard</RootNamespace>
+    <AssemblyName>ModelGuard</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="ModelGuard.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

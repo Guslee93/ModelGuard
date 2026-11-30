@@ -1,0 +1,11 @@
+<Page x:Class="ModelGuard2.UI.DashboardPane"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ModelGuard" FontFamily="Segoe UI" FontSize="13" Background="#F4F4F5">
+    <Grid x:Name="Root">
+        <!-- The WebView2 control is created in code on every Loaded: Revit can rebuild the pane's host window
+             (e.g. a pane restored at startup, once the model opens), and that disposes the control. -->
+        <!-- Shown only if WebView2 can't start inside the pane. -->
+        <TextBlock x:Name="LoadError" Visibility="Collapsed" Margin="16" TextWrapping="Wrap" Foreground="#B91C1C"/>
+    </Grid>
+</Page>

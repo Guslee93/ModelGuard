@@ -1,0 +1,18 @@
+# Example approved TFM / NS 3451 code list for ModelGuard (MG-13).
+# First column is the code; anything after ; , or tab is ignored. Lines starting with # are comments.
+# Point a project file at it:  { "Tfm": { "ApprovedCodesFile": "tfm-koder.csv", "CodeMatch": "Prefix" } }
+Kode;Beskrivelse
+21;Grunn og fundamenter
+22;Bæresystemer
+23;Yttervegger
+231;Bærende yttervegger
+232;Ikke-bærende yttervegger
+234;Vinduer, dører, porter
+24;Innervegger
+241;Bærende innervegger
+242;Ikke-bærende innervegger
+244;Vinduer, dører, foldevegger
+25;Dekker
+251;Frittbærende dekker
+26;Yttertak
+261;Primærkonstruksjoner

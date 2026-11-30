@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ModelGuard 2.0: the dashboard UI. The rules, scanner, fixer, settings and settings window are ModelGuard 1.0's
+    own source files, compiled in here (not copied), so a fix to a check reaches both add-ins.
+    Framework, Revit references and warnings come from ../Directory.Build.props.
+  -->
+  <PropertyGroup>
+    <RootNamespace>ModelGuard2</RootNamespace>
+    <AssemblyName>ModelGuard2</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\ModelGuard\Models\**\*.cs" Link="Shared\Models\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\ModelGuard\Rules\**\*.cs" Link="Shared\Rules\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\ModelGuard\Services\**\*.cs" Link="Shared\Services\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Page Include="..\ModelGuard\UI\SettingsWindow.xaml" Link="Shared\UI\SettingsWindow.xaml" />
+    <Compile Include="..\ModelGuard\UI\SettingsWindow.xaml.cs" Link="Shared\UI\SettingsWindow.xaml.cs" DependentUpon="SettingsWindow.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Revit 2025 ships WebView2 in its own folder and loads it itself; never copy it into our output. -->
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>$(RevitInstallDir)\Microsoft.Web.WebView2.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>$(RevitInstallDir)\Microsoft.Web.WebView2.Wpf.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Web\dashboard.html" LogicalName="ModelGuard2.dashboard.html" />
+    <EmbeddedResource Include="Web\preview.html" LogicalName="ModelGuard2.preview.html" />
+    <!-- Ribbon icons (16/32 px, @2x for high-resolution screens). The SVGs in Resources\Icons\svg are their sources. -->
+    <EmbeddedResource Include="Resources\Icons\*.png" LogicalName="ModelGuard2.Icons.%(Filename)%(Extension)" />
+    <None Update="ModelGuard2.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
