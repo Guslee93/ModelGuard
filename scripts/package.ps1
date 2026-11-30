@@ -18,6 +18,8 @@ foreach ($name in @("ModelGuard", "ModelGuard2")) {
     Copy-Item (Join-Path $out "$name.dll") (Join-Path $staging $name)
 }
 
+Copy-Item (Join-Path $root "LICENSE") (Join-Path $staging "ModelGuard-LICENSE.txt")
+
 $zip = Join-Path $dist "ModelGuard-Revit2025.zip"
 Compress-Archive -Path (Join-Path $staging "*") -DestinationPath $zip -Force
 Remove-Item $staging -Recurse -Force

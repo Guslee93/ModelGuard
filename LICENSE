@@ -1,21 +1,54 @@
-MIT License
+ModelGuard Licence (use only)
 
-Copyright (c) 2026 Gustave Kamanzi
+Copyright (c) 2026 Gustave Kamanzi. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+ModelGuard means the ModelGuard add-ins for Autodesk Revit, their source code,
+documentation and release files, as published in this repository.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. You may use it
+   You may download, install and use ModelGuard free of charge, for any purpose,
+   including commercial work for your employer or your clients, on as many
+   computers as you need.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. You may not, without the author's written permission
+   a. copy, modify, translate or build on the source code or the add-in, in
+      whole or in part, except for the copies needed to install and use it
+      under section 1;
+   b. share, publish, sublicense, sell, rent or otherwise distribute
+      ModelGuard or any part of it, including inside your own products or
+      services. Point others to the official repository instead;
+   c. decompile, disassemble or reverse engineer the add-in, except where the
+      law allows this regardless of this licence;
+   d. remove or change this licence or any copyright notice.
+
+3. Why the source is public
+   The source code is published so that people can see what the add-in does
+   to their models and report problems. Reading it gives you no rights beyond
+   section 1. GitHub's Terms of Service let GitHub users view and fork public
+   repositories on GitHub; a fork gives no rights beyond section 1 either.
+
+4. Feedback
+   If you send ideas, bug reports or code changes, you allow the author to use
+   them freely, without payment or other obligation.
+
+5. Earlier versions
+   Commit 7ca4360 and earlier commits of this repository were published under
+   the MIT licence and stay under it. This licence applies to this version and
+   every later one.
+
+6. No warranty
+   ModelGuard is provided "as is", without warranty of any kind, express or
+   implied, including the warranties of merchantability, fitness for a
+   particular purpose and non-infringement. Always check its results and work
+   on a copy of a model first. In no event shall the author be liable for any
+   claim, damages or other liability, whether in an action of contract, tort
+   or otherwise, arising from, out of or in connection with ModelGuard or its
+   use.
+
+7. Ending
+   If you break these terms, your permission to use ModelGuard ends
+   automatically.
+
+8. Permission requests
+   To ask for permission beyond this licence, open an issue at
+   https://github.com/Guslee93/ModelGuard/issues

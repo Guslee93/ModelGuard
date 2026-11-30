@@ -185,4 +185,4 @@ BIM Guard/
 
 Found a problem or have an idea? Open an [issue](../../issues): say what you did, what you expected and what happened, and include the Revit version.
 
-ModelGuard is released under the [MIT licence](LICENSE).
+ModelGuard is free to **use**, including at work, but it is not open source: copying, changing, redistributing or selling it needs written permission. See [LICENSE](LICENSE).
